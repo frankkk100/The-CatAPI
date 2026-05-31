@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The cat api</title>
+</head>
+<body>
+    <h1>¿Que entendi que era o hace una api?</h1>
+    <br>
+    <h3>Pues para mi una api es como un mesero que conectar al cocinero(servidor) con el cliente(pagina web),
+         es por asi decirlo algo que ya esta creado y nosotros simplemente la mandamos a llamar para no 
+        tenerlo que crear desde cero, esto nos ayuda a ahorrar mucho tiempo cuando queremos hacer nuestra 
+    pagina web.</h3>
+
+
+    <button onclick="obtenerGato()">
+        Cambiar Imagen
+    </button>
+
+    <br>
+
+    <div id="contenerdor">
+        <img id="imagenGato" width="300">
+    </div>
+
+    <script>
+        const imagenGato = document.getElementById('imagenGato');
+
+        async function obtenerGato() {
+            const api = await fetch("https://api.thecatapi.com/v1/images/search");
+            const datos = await api.json();
+
+            imagenGato.src = datos[0].url;
+        }
+
+        obtenerGato();
+    </script>
+</body>
+</html>
